@@ -1,21 +1,21 @@
-import express from "express";
-
-import usersRoutes from "./routes/users.js";
-
-import dotenv from "dotenv";
+import express from 'express';
+import usersRouter from './routes/users.js';
+import { errorHandler } from './middlewares/errorHandler.js';
+import dotenv from 'dotenv';
 dotenv.config();
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-    res.send("Hola, mundo UNICAES! El servidor esta funcionando correctamente. ");
+app.get('/', (req, res) => {
+    res.send('¡Hola, mundo UNICAES! El servidor está funcionando correctamente.');
 });
 
-app.use("/users", usersRoutes);
+app.use('/users', usersRouter);
 
+app.use(errorHandler);
 
 app.listen(process.env.PORT || 3000, () => {
-    console.log(`Servidor corriendo en http://localhost:${process.env.PORT || 3000}` );
+    console.log(`Servidor corriendo en http://localhost:${process.env.PORT || 3000}`);
 });
